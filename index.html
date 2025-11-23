@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대한민국 역사 2 학습 프로그램</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 25px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #667eea;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 500px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-date {
+            width: 120px;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-left: 30px;
+            border-left: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .timeline-content h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option-btn.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .quiz-score {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .next-btn {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .next-btn:hover {
+            background: #5568d3;
+        }
+
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .study-section {
+            margin-bottom: 30px;
+        }
+
+        .study-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .study-section h3 {
+            color: #333;
+            margin: 15px 0 10px 0;
+        }
+
+        .study-section p, .study-section ul {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .study-section ul {
+            padding-left: 25px;
+        }
+
+        .study-section li {
+            margin-bottom: 8px;
+        }
+
+        .key-term {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .period-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .tab-btn {
+                min-width: 120px;
+                font-size: 1em;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+
+            .timeline-content {
+                padding-left: 15px;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 대한민국 역사 2</h1>
+            <p class="subtitle">근현대사 학습 프로그램</p>
+        </header>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab('study')">📖 학습하기</button>
+            <button class="tab-btn" onclick="showTab('timeline')">⏰ 연표</button>
+            <button class="tab-btn" onclick="showTab('quiz')">✏️ 퀴즈</button>
+        </div>
+
+        <div class="content-area">
+            <!-- 학습하기 탭 -->
+            <div id="study" class="tab-content active">
+                <div class="study-section">
+                    <h2>1. 개항기 (1876~1910)</h2>
+                    <div class="period-card">
+                        <h3>🔹 강화도 조약 (1876)</h3>
+                        <p>일본과 맺은 최초의 근대적 조약으로, 우리나라 최초의 <span class="key-term">불평등 조약</span>입니다.</p>
+                        <ul>
+                            <li>부산, 인천, 원산 3개 항구 개항</li>
+                            <li>일본의 치외법권 인정</li>
+                            <li>조선의 무관세 인정</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 갑신정변 (1884)</h3>
+                        <p><span class="key-term">김옥균, 박영효, 서재필</span> 등 급진 개화파가 일으킨 근대적 개혁 운동</p>
+                        <ul>
+                            <li>14개조 개혁 정강 발표</li>
+                            <li>입헌 군주제 수립 시도</li>
+                            <li>청나라 군대 개입으로 3일 만에 실패</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 동학 농민 운동 (1894)</h3>
+                        <p><span class="key-term">전봉준</span>을 중심으로 한 농민들의 반봉건·반외세 운동</p>
+                        <ul>
+                            <li>고부 봉기로 시작 → 황토현 전투 승리</li>
+                            <li>전주 화약 체결</li>
+                            <li>폐정 개혁안 12개조 실시</li>
+                            <li>우금치 전투 패배로 진압</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 갑오개혁 (1894~1896)</h3>
+                        <p>근대적 개혁 추진</p>
+                        <ul>
+                            <li>신분제 폐지 (노비제 폐지)</li>
+                            <li>과거제 폐지, 근대 교육 제도 도입</li>
+                            <li>태양력 사용, 연호 개정</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 을미사변과 아관파천 (1895~1896)</h3>
+                        <p>일본의 명성황후 시해 사건(을미사변) 발생</p>
+                        <p><span class="key-term">아관파천</span>: 고종이 러시아 공사관으로 피신 (1896)</p>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 독립 협회 (1896~1898)</h3>
+                        <p><span class="key-term">서재필</span>이 창립, 자주 독립과 근대화 추진</p>
+                        <ul>
+                            <li>독립문 건립, 독립신문 발행</li>
+                            <li>만민 공동회 개최</li>
+                            <li>의회 설립 운동 전개</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 대한 제국 (1897~1910)</h3>
+                        <p>고종의 황제 즉위, <span class="key-term">광무개혁</span> 추진</p>
+                        <ul>
+                            <li>구본신참(옛것을 근본으로 새것을 참작) 원칙</li>
+                            <li>양전 사업, 지계 발급</li>
+                            <li>상공업 육성</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 국권 피탈 과정</h3>
+                        <ul>
+                            <li>1904: 한일 의정서, 1차 한일 협약</li>
+                            <li>1905: <span class="key-term">을사늑약</span> (외교권 박탈)</li>
+                            <li>1907: 헤이그 특사 파견 → 고종 강제 퇴위</li>
+                            <li>1907: 한일 신협약 (군대 해산)</li>
+                            <li>1910: <span class="key-term">경술국치</span> (한일 병합 조약)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="study-section">
+                    <h2>2. 일제 강점기 (1910~1945)</h2>
+                    <div class="period-card">
+                        <h3>🔹 무단 통치기 (1910년대)</h3>
+                        <p>총독이 입법·사법·행정권 장악</p>
+                        <ul>
+                            <li>헌병 경찰 제도 실시</li>
+                            <li>토지 조사 사업 (1912~1918) → 토지 약탈</li>
+                            <li>회사령 실시 → 민족 기업 억압</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 3·1 운동 (1919)</h3>
+                        <p>민족 대표 33인의 독립 선언서 발표</p>
+                        <ul>
+                            <li>전국으로 확산된 비폭력 만세 운동</li>
+                            <li>일제의 무력 진압 (제암리 학살 사건 등)</li>
+                            <li>대한민국 임시 정부 수립의 계기</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 대한민국 임시 정부 (1919~1945)</h3>
+                        <p>상하이에서 수립, <span class="key-term">민주 공화제</span> 정부</p>
+                        <ul>
+                            <li>초대 대통령: 이승만</li>
+                            <li>국무령 시기: 이상룡, 박은식 등</li>
+                            <li>주석 시기: 김구</li>
+                            <li>한국광복군 창설 (1940)</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 민족 분열 통치기 (1920년대)</h3>
+                        <p>문화 통치 표방 (실제로는 기만 정책)</p>
+                        <ul>
+                            <li>보통 경찰제로 전환 (경찰 수 증가)</li>
+                            <li>산미 증식 계획 → 쌀 수탈</li>
+                            <li>6·10 만세 운동 (1926)</li>
+                            <li>광주 학생 항일 운동 (1929)</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 민족 말살 통치기 (1930~1945)</h3>
+                        <p>황국신민화 정책 강요</p>
+                        <ul>
+                            <li>내선일체, 황국신민서사 암송 강요</li>
+                            <li>창씨개명 강요 (1940)</li>
+                            <li>한글 사용 금지, 우리 역사 교육 금지</li>
+                            <li>징병제, 징용제 실시</li>
+                            <li>일본군 위안부 강제 동원</li>
+                            <li>신사 참배 강요</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 무장 독립 투쟁</h3>
+                        <ul>
+                            <li>봉오동 전투 (1920, 홍범도)</li>
+                            <li>청산리 대첩 (1920, 김좌진)</li>
+                            <li>한국광복군 (1940, 지청천)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="study-section">
+                    <h2>3. 대한민국 정부 수립과 6·25 전쟁</h2>
+                    <div class="period-card">
+                        <h3>🔹 8·15 광복 (1945)</h3>
+                        <p>일본의 무조건 항복으로 광복 맞이</p>
+                        <ul>
+                            <li>미국과 소련의 한반도 분할 점령 (38선)</li>
+                            <li>모스크바 3국 외상 회의 (1945.12) - 신탁통치 결정</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 대한민국 정부 수립 (1948.8.15)</h3>
+                        <p>5·10 총선거 실시 → 제헌 국회 구성</p>
+                        <ul>
+                            <li>제헌 헌법 제정 (1948.7.17)</li>
+                            <li>초대 대통령: 이승만</li>
+                            <li>민주 공화국, 대통령제, 단원제 국회</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 6·25 전쟁 (1950~1953)</h3>
+                        <p>1950년 6월 25일 북한의 남침으로 발발</p>
+                        <ul>
+                            <li>낙동강 방어선까지 후퇴</li>
+                            <li>인천 상륙 작전 성공 (맥아더)</li>
+                            <li>중국군 개입 → 1·4 후퇴</li>
+                            <li>1953년 7월 27일 휴전 협정 체결</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="study-section">
+                    <h2>4. 민주화 운동</h2>
+                    <div class="period-card">
+                        <h3>🔹 4·19 혁명 (1960)</h3>
+                        <p>이승만 정부의 3·15 부정 선거 규탄</p>
+                        <ul>
+                            <li>학생과 시민의 민주화 운동</li>
+                            <li>이승만 대통령 하야</li>
+                            <li>최초의 성공한 민주 혁명</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 5·16 군사 정변 (1961)</h3>
+                        <p>박정희 소장의 군사 쿠데타</p>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 유신 체제 (1972~1979)</h3>
+                        <p>박정희의 장기 집권 체제</p>
+                        <ul>
+                            <li>긴급 조치권, 국회 해산권</li>
+                            <li>대통령 간선제, 중임 제한 철폐</li>
+                            <li>YH 무역 사건, 부마 민주 항쟁</li>
+                            <li>10·26 사건으로 종식</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 5·18 민주화 운동 (1980)</h3>
+                        <p>광주 시민들의 민주화 요구</p>
+                        <ul>
+                            <li>신군부의 무력 진압</li>
+                            <li>민주화 운동의 상징</li>
+                        </ul>
+                    </div>
+
+                    <div class="period-card">
+                        <h3>🔹 6월 민주 항쟁 (1987)</h3>
+                        <p>전국적인 민주화 시위</p>
+                        <ul>
+                            <li>6·29 민주화 선언</li>
+                            <li>대통령 직선제 개헌</li>
+                            <li>민주화의 전환점</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 연표 탭 -->
+            <div id="timeline" class="tab-content">
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-date">1876</div>
+                        <div class="timeline-content">
+                            <h3>강화도 조약</h3>
+                            <p>일본과 최초의 근대적 불평등 조약 체결. 부산·인천·원산 개항</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1884</div>
+                        <div class="timeline-content">
+                            <h3>갑신정변</h3>
+                            <p>김옥균 등 급진 개화파의 정변. 3일 만에 실패</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1894</div>
+                        <div class="timeline-content">
+                            <h3>동학 농민 운동</h3>
+                            <p>전봉준 중심의 반봉건·반외세 농민 운동</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1894~1896</div>
+                        <div class="timeline-content">
+                            <h3>갑오개혁</h3>
+                            <p>신분제·과거제 폐지 등 근대적 개혁 추진</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1897</div>
+                        <div class="timeline-content">
+                            <h3>대한 제국 수립</h3>
+                            <p>고종 황제 즉위, 광무개혁 추진</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1905</div>
+                        <div class="timeline-content">
+                            <h3>을사늑약</h3>
+                            <p>일제에 의한 외교권 박탈</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1910</div>
+                        <div class="timeline-content">
+                            <h3>경술국치</h3>
+                            <p>한일 병합 조약 체결, 국권 피탈</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1919.3.1</div>
+                        <div class="timeline-content">
+                            <h3>3·1 운동</h3>
+                            <p>전국적인 독립 만세 운동</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1919</div>
+                        <div class="timeline-content">
+                            <h3>대한민국 임시 정부 수립</h3>
+                            <p>상하이에서 민주 공화제 정부 수립</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1920</div>
+                        <div class="timeline-content">
+                            <h3>봉오동 전투·청산리 대첩</h3>
+                            <p>독립군의 대승 (홍범도, 김좌진)</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1945.8.15</div>
+                        <div class="timeline-content">
+                            <h3>광복</h3>
+                            <p>일본의 항복으로 광복 맞이</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1948.8.15</div>
+                        <div class="timeline-content">
+                            <h3>대한민국 정부 수립</h3>
+                            <p>제헌 헌법 제정, 초대 대통령 이승만</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1950~1953</div>
+                        <div class="timeline-content">
+                            <h3>6·25 전쟁</h3>
+                            <p>북한의 남침으로 전쟁 발발, 1953년 휴전</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1960.4.19</div>
+                        <div class="timeline-content">
+                            <h3>4·19 혁명</h3>
+                            <p>부정 선거 규탄, 이승만 하야</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1980.5.18</div>
+                        <div class="timeline-content">
+                            <h3>5·18 민주화 운동</h3>
+                            <p>광주 시민들의 민주화 요구</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1987.6</div>
+                        <div class="timeline-content">
+                            <h3>6월 민주 항쟁</h3>
+                            <p>6·29 민주화 선언, 대통령 직선제 쟁취</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 퀴즈 탭 -->
+            <div id="quiz" class="tab-content">
+                <div class="quiz-container">
+                    <div id="quizArea"></div>
+                    <div class="quiz-controls">
+                        <div class="quiz-score">점수: <span id="score">0</span> / <span id="total">0</span></div>
+                        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">다음 문제</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 탭 전환 기능
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'quiz') {
+                startQuiz();
+            }
+        }
+
+        // 퀴즈 데이터
+        const quizData = [
+            {
+                question: "1876년 일본과 맺은 최초의 근대적 조약은 무엇인가요?",
+                options: ["병자수호조규", "강화도 조약", "한미 수호 통상 조약", "제물포 조약"],
+                correct: 1
+            },
+            {
+                question: "1884년 김옥균 등 급진 개화파가 일으킨 사건은?",
+                options: ["갑신정변", "임오군란", "갑오개혁", "을미사변"],
+                correct: 0
+            },
+            {
+                question: "1894년 전봉준을 중심으로 일어난 농민 운동은?",
+                options: ["의병 운동", "독립 협회 운동", "동학 농민 운동", "애국 계몽 운동"],
+                correct: 2
+            },
+            {
+                question: "1905년 일제가 대한 제국의 외교권을 빼앗은 조약은?",
+                options: ["강화도 조약", "을사늑약", "한일 병합 조약", "한일 의정서"],
+                correct: 1
+            },
+            {
+                question: "1910년 일제에 의해 국권을 피탈당한 사건은?",
+                options: ["을사늑약", "정미 7조약", "경술국치", "한일 의정서"],
+                correct: 2
+            },
+            {
+                question: "1919년 3월 1일 전국적으로 일어난 독립 만세 운동은?",
+                options: ["동학 농민 운동", "3·1 운동", "4·19 혁명", "광주 학생 항일 운동"],
+                correct: 1
+            },
+            {
+                question: "1919년 상하이에서 수립된 민주 공화제 정부는?",
+                options: ["조선 총독부", "대한민국 임시 정부", "한성 정부", "대한 제국"],
+                correct: 1
+            },
+            {
+                question: "1920년 홍범도가 승리를 거둔 전투는?",
+                options: ["청산리 대첩", "봉오동 전투", "황토현 전투", "우금치 전투"],
+                correct: 1
+            },
+            {
+                question: "1948년 8월 15일에 수립된 정부는?",
+                options: ["조선민주주의인민공화국", "대한민국 임시 정부", "대한민국 정부", "북한 정부"],
+                correct: 2
+            },
+            {
+                question: "1950년 6월 25일에 발발한 전쟁은?",
+                options: ["중일 전쟁", "태평양 전쟁", "6·25 전쟁", "베트남 전쟁"],
+                correct: 2
+            },
+            {
+                question: "1960년 4월 19일 부정 선거를 규탄하며 일어난 민주화 운동은?",
+                options: ["3·1 운동", "4·19 혁명", "5·18 민주화 운동", "6월 민주 항쟁"],
+                correct: 1
+            },
+            {
+                question: "1987년 6월 대통령 직선제를 쟁취한 민주화 운동은?",
+                options: ["4·19 혁명", "5·18 민주화 운동", "6월 민주 항쟁", "부마 민주 항쟁"],
+                correct: 2
+            },
+            {
+                question: "갑오개혁의 내용이 아닌 것은?",
+                options: ["신분제 폐지", "과거제 폐지", "의회 설립", "태양력 사용"],
+                correct: 2
+            },
+            {
+                question: "독립 협회를 창립한 인물은?",
+                options: ["김옥균", "전봉준", "서재필", "안창호"],
+                correct: 2
+            },
+            {
+                question: "1920년 김좌진이 승리를 거둔 전투는?",
+                options: ["봉오동 전투", "청산리 대첩", "황토현 전투", "우금치 전투"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            updateScore();
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const quiz = quizData[currentQuestion];
+            const quizArea = document.getElementById('quizArea');
+            
+            let html = `
+                <div class="question-card">
+                    <div class="question-text">문제 ${currentQuestion + 1}. ${quiz.question}</div>
+                    <div class="options">
+            `;
+            
+            quiz.options.forEach((option, index) => {
+                html += `<button class="option-btn" onclick="checkAnswer(${index})">${index + 1}. ${option}</button>`;
+            });
+            
+            html += `
+                    </div>
+                </div>
+            `;
+            
+            quizArea.innerHTML = html;
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function checkAnswer(selected) {
+            if (answered) return;
+            
+            answered = true;
+            const quiz = quizData[currentQuestion];
+            const options = document.querySelectorAll('.option-btn');
+            
+            options.forEach((btn, index) => {
+                btn.style.pointerEvents = 'none';
+                if (index === quiz.correct) {
+                    btn.classList.add('correct');
+                } else if (index === selected) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            if (selected === quiz.correct) {
+                score++;
+                updateScore();
+            }
+            
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < quizData.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            const quizArea = document.getElementById('quizArea');
+            const percentage = Math.round((score / quizData.length) * 100);
+            
+            let message = '';
+            if (percentage >= 90) {
+                message = '🎉 최고예요! 완벽하게 이해하셨네요!';
+            } else if (percentage >= 70) {
+                message = '👍 잘하셨어요! 조금만 더 복습하면 완벽해요!';
+            } else if (percentage >= 50) {
+                message = '💪 괜찮아요! 조금 더 공부하면 더 잘할 수 있어요!';
+            } else {
+                message = '📚 다시 한번 학습 내용을 복습해보세요!';
+            }
+            
+            quizArea.innerHTML = `
+                <div class="question-card" style="text-align: center;">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">퀴즈 완료!</h2>
+                    <div style="font-size: 3em; margin: 30px 0;">${percentage}점</div>
+                    <div style="font-size: 1.5em; margin-bottom: 30px;">${message}</div>
+                    <div style="font-size: 1.2em; color: #666;">
+                        총 ${quizData.length}문제 중 ${score}문제 정답
+                    </div>
+                    <button class="next-btn" onclick="startQuiz()" style="margin-top: 30px;">다시 도전하기</button>
+                </div>
+            `;
+            
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('total').textContent = quizData.length;
+        }
+
+        // 페이지 로드 시 퀴즈 초기화
+        window.onload = function() {
+            updateScore();
+        };
+    </script>
+</body>
+</html>
